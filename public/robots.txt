@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alair.info/sitemap.xml
+Sitemap: https://alair-info.vercel.app/sitemap.xml
