@@ -2,9 +2,9 @@ name: Quality
 
 on:
   push:
-    branches: [manutencao]
+    branches: [develop, manutencao]
   pull_request:
-    branches: [main, manutencao]
+    branches: [main, develop, manutencao]
 
 permissions:
   contents: read
