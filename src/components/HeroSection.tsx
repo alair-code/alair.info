@@ -36,7 +36,7 @@ export const HeroSection: React.FC = () => {
             </h1>
 
             <p className="hero-enter text-lg sm:text-xl text-text-body leading-relaxed max-w-2xl mb-8" style={{ '--stagger': '260ms' } as React.CSSProperties}>
-              <strong>sites profissionais, landing pages e sistemas web sob medida</strong> para empresas que precisam transmitir confiança, organizar processos digitais e conquistar oportunidades com clareza.
+              <strong>Sites profissionais, landing pages e sistemas web sob medida</strong> para empresas que precisam transmitir confiança, organizar processos digitais e conquistar oportunidades com clareza.
             </p>
 
             <div className="hero-enter w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-9" style={{ '--stagger': '360ms' } as React.CSSProperties}>
