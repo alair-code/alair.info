@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
 import { 
   MessageSquare, 
-  Send, 
   CheckCircle2, 
   Phone, 
   Mail, 
   Instagram, 
   MapPin, 
-  Sparkles, 
-  Clock, 
   ShieldCheck, 
   ArrowRight 
 } from 'lucide-react';

@@ -14,7 +14,7 @@ import {
   ArrowRight,
   MessageSquare
 } from 'lucide-react';
-import { COMPETITIVE_DIFFERENTIALS, BRAND_INFO } from '../data/portfolioData';
+import { COMPETITIVE_DIFFERENTIALS } from '../data/portfolioData';
 import { getWhatsAppLink } from '../utils/helpers';
 
 const iconMap = {

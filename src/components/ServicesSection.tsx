@@ -5,15 +5,12 @@ import {
   Code, 
   Server, 
   CheckCircle2, 
-  ArrowRight, 
   MessageSquare,
   Sparkles,
-  Layers,
   ChevronRight
 } from 'lucide-react';
 import { SERVICES_DATA } from '../data/portfolioData';
 import { getWhatsAppLink } from '../utils/helpers';
-import { ServiceItem } from '../types';
 
 const serviceIcons = {
   globe: Globe,
