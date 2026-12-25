@@ -11,9 +11,6 @@
     "moduleDetection": "force",
     "allowJs": false,
     "jsx": "react-jsx",
-    "paths": {
-      "@/*": ["./*"]
-    },
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "forceConsistentCasingInFileNames": true,

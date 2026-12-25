@@ -60,7 +60,7 @@ export const AboutSection: React.FC = () => {
             </p>
 
             <p className="p-4 rounded-xl bg-surface-subtle border-l-4 border-brand-navy text-text-title font-medium italic">
-              "A Alair Informática nasceu para oferecer mais do que um site comum: construímos soluções digitais sob medida, com foco em funcionalidade, clareza e experiência do usuário para cada projeto."
+              &quot;A Alair Informática nasceu para oferecer mais do que um site comum: construímos soluções digitais sob medida, com foco em funcionalidade, clareza e experiência do usuário para cada projeto.&quot;
             </p>
 
             {/* Professional portrait */}

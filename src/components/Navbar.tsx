@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { MessageSquare, Menu, X, Instagram, ArrowUpRight } from 'lucide-react';
 import { BRAND_INFO } from '../data/portfolioData';
 import { getWhatsAppLink } from '../utils/helpers';
@@ -6,12 +6,26 @@ import { getWhatsAppLink } from '../utils/helpers';
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMobileMenuOpen(false);
+      mobileMenuButtonRef.current?.focus();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { label: 'Início', href: '#inicio' },
@@ -106,6 +120,7 @@ export const Navbar: React.FC = () => {
 
             <button
               id="mobile-menu-toggle-btn"
+              ref={mobileMenuButtonRef}
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-xl text-text-body hover:bg-surface-subtle focus:outline-none focus:ring-2 focus:ring-brand-accent transition-transform duration-200 active:scale-90"
