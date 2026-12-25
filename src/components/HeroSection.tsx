@@ -27,7 +27,7 @@ export const HeroSection: React.FC = () => {
             <div className="hero-enter inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-base border border-border-light shadow-e1 text-xs font-semibold text-text-title mb-6" style={{ '--stagger': '80ms' } as React.CSSProperties}>
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
               <span>Projetos digitais sob medida</span>
-              <span className="hidden sm:inline text-text-muted">• Atendimento Brasil</span>
+              <span className="hidden sm:inline text-text-muted">• Reduto/MG e região • Online</span>
             </div>
 
             <h1 className="hero-enter text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-extrabold text-brand-navy tracking-tight leading-[1.08] font-display mb-6" style={{ '--stagger': '160ms' } as React.CSSProperties}>
@@ -36,7 +36,7 @@ export const HeroSection: React.FC = () => {
             </h1>
 
             <p className="hero-enter text-lg sm:text-xl text-text-body leading-relaxed max-w-2xl mb-8" style={{ '--stagger': '260ms' } as React.CSSProperties}>
-              <strong>Sites profissionais, landing pages e sistemas web sob medida</strong> para empresas que precisam transmitir confiança, organizar processos digitais e conquistar oportunidades com clareza.
+              <strong>Sites profissionais, landing pages e sistemas web sob medida</strong> para empresas que precisam transmitir confiança, organizar processos digitais e conquistar oportunidades com clareza. Atendimento em Reduto, Minas Gerais, para Reduto e região, e também online.
             </p>
 
             <div className="hero-enter w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-9" style={{ '--stagger': '360ms' } as React.CSSProperties}>
