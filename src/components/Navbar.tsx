@@ -61,7 +61,7 @@ export const Navbar: React.FC = () => {
             </div>
             <div className="flex flex-col">
               <span className="font-display text-lg font-extrabold tracking-tight text-brand-navy transition-colors group-hover:text-brand-navy-light">Alair Informática</span>
-              <span className="text-xs font-medium tracking-wide text-text-muted">Soluções Web & Sistemas</span>
+              <span className="whitespace-nowrap text-xs font-medium tracking-wide text-text-muted">Soluções Web & Sistemas</span>
             </div>
           </a>
 
@@ -101,7 +101,7 @@ export const Navbar: React.FC = () => {
               className="btn-premium inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] text-white text-sm font-semibold tracking-wide hover:bg-[#1eb857] shadow-md focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2"
             >
               <MessageSquare className="w-4 h-4 text-white fill-white/20" />
-              <span>Orçamento WhatsApp</span>
+              <span className="whitespace-nowrap">Orçamento WhatsApp</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-white/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
           </div>
