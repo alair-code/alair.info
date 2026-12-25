@@ -43,7 +43,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="space-y-3 lg:col-span-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Navegação Rápida</h4>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">Navegação Rápida</h2>
             <ul className="space-y-2 text-sm text-slate-300">
               <li><a href="#inicio" className="inline-block transition-all duration-300 hover:text-brand-accent hover:translate-x-1">Início</a></li>
               <li><a href="#sobre" className="inline-block transition-all duration-300 hover:text-brand-accent hover:translate-x-1">Sobre / Quem Sou</a></li>
@@ -55,7 +55,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="space-y-3 lg:col-span-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Contato Comercial</h4>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">Contato Comercial</h2>
             <div className="space-y-2.5 text-sm text-slate-300">
               <div className="flex items-center gap-2.5"><Phone className="h-4 w-4 shrink-0 text-brand-accent" /><a href={getWhatsAppLink()} className="font-mono hover:underline">{BRAND_INFO.whatsappDisplay}</a></div>
               <div className="flex items-center gap-2.5"><Mail className="h-4 w-4 shrink-0 text-brand-accent" /><a href={`mailto:${BRAND_INFO.email}`} className="text-xs hover:underline">{BRAND_INFO.email}</a></div>

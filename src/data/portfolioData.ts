@@ -1,4 +1,4 @@
-import { ServiceItem, DifferentialItem, FAQItem } from '../types';
+import { ServiceItem, FAQItem } from '../types';
 
 export const BRAND_INFO = {
   name: 'Alair Informática',
@@ -44,17 +44,6 @@ export const SERVICES_DATA: ServiceItem[] = [
     deliverables: ['APIs e regras de negócio', 'Modelagem de banco de dados', 'Autenticação conforme o projeto', 'Integração com serviços externos', 'Registros e tratamento de erros'],
     idealFor: 'Projetos que precisam de dados persistentes, integrações ou regras de negócio.', iconName: 'server'
   }
-];
-
-export const COMPETITIVE_DIFFERENTIALS: DifferentialItem[] = [
-  { id: 'prazo', title: 'Cronograma transparente', description: 'As etapas e prazos são combinados de acordo com o escopo do projeto.', iconName: 'clock' },
-  { id: 'atendimento', title: 'Atendimento próximo e personalizado', description: 'Comunicação direta durante o planejamento e desenvolvimento.', iconName: 'user-check' },
-  { id: 'garantia', title: 'Revisões e ajustes', description: 'O projeto conta com uma etapa de revisão e ajustes conforme o escopo combinado.', iconName: 'refresh-cw' },
-  { id: 'solucoes-sob-medida', title: 'Soluções sob medida', description: 'Cada solução é definida a partir das necessidades e objetivos do projeto.', iconName: 'sliders' },
-  { id: 'suporte', title: 'Suporte pós-entrega', description: 'Orientação e suporte conforme as condições combinadas para cada projeto.', iconName: 'headphones' },
-  { id: 'qualidade', title: 'Cuidado técnico e visual', description: 'Atenção à interface, organização do código, responsividade e experiência de uso.', iconName: 'gem' },
-  { id: 'transparencia', title: 'Transparência no processo', description: 'Etapas claras e comunicação sobre o andamento do desenvolvimento.', iconName: 'shield' },
-  { id: 'estabilidade', title: 'Responsividade e manutenção', description: 'Projetos estruturados para diferentes tamanhos de tela e evolução futura.', iconName: 'smartphone' }
 ];
 
 export const FAQS_DATA: FAQItem[] = [

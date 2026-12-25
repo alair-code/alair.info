@@ -1,17 +1,24 @@
 # Alair Informática
 
-Site institucional e portfólio profissional de **Alair Informática**, com foco em desenvolvimento web, sites profissionais e sistemas sob medida.
+Site institucional e portfólio da Alair Informática.
+
+## Endereço oficial
+
+https://alair-info.vercel.app
 
 ## Stack
 
 - React 19
 - TypeScript
-- Vite
-- Tailwind CSS
+- Vite 6
+- Tailwind CSS 4
 - Lucide React
-- Motion
+- Vitest e Testing Library
+- ESLint flat config
 
 ## Desenvolvimento
+
+Requisitos: Node.js 22 e npm.
 
 ```bash
 npm install
@@ -20,33 +27,30 @@ npm run dev
 
 O servidor de desenvolvimento utiliza a porta `3000`.
 
-## Validação
+## Comandos
 
 ```bash
 npm run lint
 npm run typecheck
+npm test
 npm run build
 npm run preview
 ```
 
-## Variáveis de ambiente
-
-Copie `.env.example` para `.env.local` e preencha somente as variáveis realmente utilizadas pelo projeto. **Nunca versione segredos ou chaves privadas.**
+Dependências devem ser gerenciadas exclusivamente com npm. O repositório versiona `package-lock.json`; não use um segundo gerenciador de pacotes.
 
 ## Estrutura
 
 - `src/components` — componentes de interface
 - `src/data` — conteúdo estruturado do site
 - `src/utils` — utilitários compartilhados
-- `src/types.ts` — tipos TypeScript
-- `public` — arquivos públicos e metadados de rastreamento
+- `src/test` — configuração de testes
+- `public` — arquivos públicos
 
-## Qualidade e segurança
+## Fluxo de branches
 
-A branch `main` é tratada como produção. O desenvolvimento e a manutenção devem ocorrer em branches de trabalho, preferencialmente via Pull Request.
-
-O projeto não deve apresentar métricas, clientes, depoimentos ou resultados que não possam ser comprovados. Conteúdo demonstrativo deve ser identificado como tal.
+`develop` é a branch de desenvolvimento e deve receber alterações e revisões. `main` representa o fluxo de produção. Mudanças devem ser preparadas na `develop` e submetidas à revisão por Pull Request antes de serem incorporadas à `main`; não há necessidade de merge local para trabalhar neste repositório.
 
 ## Deploy
 
-O projeto é compatível com hospedagem estática baseada em Vite. Antes de publicar uma alteração, execute lint, typecheck e build e valide a aplicação no ambiente de preview.
+O projeto é publicado na Vercel com o endereço oficial acima. Antes de publicar, execute lint, typecheck, testes e build, e valide a aplicação no ambiente de preview.

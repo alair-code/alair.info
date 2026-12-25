@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { MessageSquare, Menu, X, Instagram, ArrowUpRight } from 'lucide-react';
 import { BRAND_INFO } from '../data/portfolioData';
 import { getWhatsAppLink } from '../utils/helpers';
@@ -6,6 +6,7 @@ import { getWhatsAppLink } from '../utils/helpers';
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -13,12 +14,26 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMobileMenuOpen(false);
+      mobileMenuButtonRef.current?.focus();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { label: 'Início', href: '#inicio' },
     { label: 'Sobre', href: '#sobre' },
     { label: 'Serviços', href: '#servicos' },
-    { label: 'Portfólio', href: '#portfolio' },
-    { label: 'Dúvidas', href: '#faq' },
+    { label: 'Portfólio', href: '#portfolio' }, 
+    { label: 'Processo', href: '#como-trabalho' },
+      { label: 'Dúvidas', href: '#faq' },
     { label: 'Contato', href: '#contato' },
   ];
 
@@ -46,16 +61,16 @@ export const Navbar: React.FC = () => {
             </div>
             <div className="flex flex-col">
               <span className="font-display text-lg font-extrabold tracking-tight text-brand-navy transition-colors group-hover:text-brand-navy-light">Alair Informática</span>
-              <span className="text-xs font-medium tracking-wide text-text-muted">Soluções Web & Sistemas</span>
+              <span className="whitespace-nowrap text-xs font-medium tracking-wide text-text-muted">Soluções Web & Sistemas</span>
             </div>
           </a>
 
-          <nav id="desktop-nav-links" className="hidden items-center gap-1 lg:flex xl:gap-1.5" aria-label="Navegação principal">
+          <nav id="desktop-nav-links" className="hidden items-center gap-0 md:flex lg:gap-1 xl:gap-1.5" aria-label="Navegação principal">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="nav-link rounded-lg px-3.5 py-2 text-sm font-semibold text-text-body hover:bg-surface-subtle hover:text-brand-navy"
+                className="nav-link rounded-lg px-1.5 py-2 text-[13px] font-semibold lg:px-3.5 lg:text-sm text-text-body hover:bg-surface-subtle hover:text-brand-navy"
               >
                 {link.label}
               </a>
@@ -63,7 +78,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Header Actions: Instagram + WhatsApp CTA */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2 lg:gap-3">
             {/* Instagram Profile Link */}
             <a
               id="header-instagram-link"
@@ -74,7 +89,7 @@ export const Navbar: React.FC = () => {
               className="group inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-text-body hover:text-brand-navy border border-border-light hover:border-border-subtle rounded-xl hover:bg-surface-subtle transition-all duration-200"
             >
               <Instagram className="w-3.5 h-3.5 text-pink-600 transition-transform duration-300 group-hover:scale-110" />
-              <span>{BRAND_INFO.instagramHandle}</span>
+              <span className="hidden lg:inline">{BRAND_INFO.instagramHandle}</span>
             </a>
 
             {/* Primary Action Button */}
@@ -86,13 +101,13 @@ export const Navbar: React.FC = () => {
               className="btn-premium inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] text-white text-sm font-semibold tracking-wide hover:bg-[#1eb857] shadow-md focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2"
             >
               <MessageSquare className="w-4 h-4 text-white fill-white/20" />
-              <span>Orçamento WhatsApp</span>
+              <span className="whitespace-nowrap">Orçamento WhatsApp</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-white/80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </a>
           </div>
 
           {/* Mobile Menu Toggle Button */}
-          <div className="flex sm:hidden items-center gap-2">
+          <div className="flex md:hidden items-center gap-2">
             <a
               id="header-mobile-quick-whatsapp"
               href={getWhatsAppLink()}
@@ -106,6 +121,7 @@ export const Navbar: React.FC = () => {
 
             <button
               id="mobile-menu-toggle-btn"
+              ref={mobileMenuButtonRef}
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-xl text-text-body hover:bg-surface-subtle focus:outline-none focus:ring-2 focus:ring-brand-accent transition-transform duration-200 active:scale-90"
@@ -122,7 +138,7 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <div
           id="mobile-menu-drawer"
-          className="sm:hidden bg-surface-base border-b border-border-light px-4 pt-3 pb-6 shadow-e2"
+          className="md:hidden bg-surface-base border-b border-border-light px-4 pt-3 pb-6 shadow-e2"
           style={{ animation: 'hero-enter 0.35s var(--ease-premium) both' }}
         >
           <nav className="flex flex-col gap-1.5" aria-label="Navegação mobile">
