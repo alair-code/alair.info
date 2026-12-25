@@ -95,6 +95,7 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
         </div>
+        </div>
     </section>
   );
 };
